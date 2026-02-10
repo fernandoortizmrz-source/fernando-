@@ -1,0 +1,133 @@
+calendar.jpg
+carta.jpg
+cora1.gif
+cora2.gif
+index.html
+musica.mp3
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Selene ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(#ff9a9e,#fad0c4);
+overflow:hidden;
+}
+
+.screen{
+width:100vw;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hidden{display:none;}
+
+button{
+padding:15px 30px;
+border-radius:30px;
+border:none;
+font-size:20px;
+cursor:pointer;
+}
+
+#yesBtn{background:#ff4d6d;color:rose;}
+#noBtn{background:#444;color:white;}
+
+img{
+max-width:300px;
+border-radius:20px;
+margin:10px;
+}
+
+.letter{
+background:white;
+padding:20px;
+border-radius:15px;
+width:80%;
+max-width:400px;
+}
+
+.heart{
+position:fixed;
+bottom:-30px;
+width:40px;
+animation:float 4s linear;
+}
+
+@keyframes float{
+to{transform:translateY(-110vh);opacity:0;}
+}
+</style> body {overflow-y: auto;}
+</head>
+
+
+
+
+<div id="screen1" class="screen">
+<h1>Selene 💖</h1>
+<h2>¿Quieres ser mi San Valentín?</h2>
+<button id="yesBtn">Sí 💘</button>
+<button id="noBtn">No 😅</button>
+</div>
+
+<div id="screen2" class="screen hidden">
+
+<audio id="music" src="musica.mp3"></audio>
+
+<div class="letter">
+<h2>Para Selene ❤️</h2>
+<p>Te quiero mucho Selene. Gracias por estar conmigo. — Fernando</p>
+</div>
+
+<img src="calendar.png">
+<img src="carta.png">
+<img src="foto11.png">
+<img src="foto3.png">
+
+</div>
+
+<script>
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const screen1=document.getElementById("screen1");
+const screen2=document.getElementById("screen2");
+const music=document.getElementById("music");
+
+yesBtn.onclick=()=>{
+screen1.style.display="none";
+screen2.style.display="flex";
+music.play();
+setInterval(createHeart,350);
+};
+
+noBtn.onmouseover=moveButton;
+noBtn.onclick=moveButton;
+
+function moveButton(){
+noBtn.style.position="fixed";
+noBtn.style.left=Math.random()*80+"vw";
+noBtn.style.top=Math.random()*80+"vh";
+}
+
+function createHeart(){
+let heart=document.createElement("img");
+heart.src="cora1.gif";
+heart.className="heart";
+heart.style.left=Math.random()*90+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),4000);
+}
+</script>
+
+</body>
+</html>
+
